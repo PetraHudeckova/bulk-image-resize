@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-color-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bulk-image-resize</title>
+<meta name="description" content="Bulk image resizing in your browser. No uploads, no server — every pixel stays on your machine.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🖼️</text></svg>">
+</head>
+<body>
+
+<!-- ─────────────────────────── global header ─────────────────────────── -->
+<header class="AppHeader">
+  <div class="AppHeader-inner">
+    <a class="AppHeader-logo" href="#" aria-label="Home">
+      <!-- fill/stroke set per shape: a global `svg { fill: currentColor }` would
+           otherwise override a fill="none" placed on the <svg> element itself. -->
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"
+              fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="8.5" cy="10" r="1.7" fill="currentColor" stroke="none"/>
+        <path d="M3.5 17.5 9 12l3 3 3.5-3.5 5 5" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <nav class="AppHeader-nav" aria-label="Global">
+      <span class="AppHeader-context">
+        <a href="#">bulk-image-resize</a>
+      </span>
+    </nav>
+    <div class="AppHeader-actions">
+      <button type="button" class="btn btn-invisible AppHeader-themeBtn" id="themeToggle" title="Toggle theme" aria-label="Toggle color theme">
+        <svg class="icon-sun" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 1 1-1.06-1.06l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM8 13a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-1.06 1.06l-1.06-1.06a.75.75 0 0 1 0-1.06Zm9.193 9.193a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM16 8a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Z"/></svg>
+        <svg class="icon-moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────────────────────── repo header ─────────────────────────── -->
+<div class="RepoHeader">
+  <div class="container">
+    <div class="RepoHeader-title">
+      <svg viewBox="0 0 16 16" width="16" height="16" class="RepoHeader-icon" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+      <strong><a href="#">bulk-image-resize</a></strong>
+      <span class="Label">Public</span>
+    </div>
+
+    <nav class="UnderlineNav" aria-label="Sections">
+      <button class="UnderlineNav-item is-selected" data-tab="resize" aria-current="page">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.75 1.5a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25Zm-1.75.25C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25Zm11.28 3.53-6 6a.749.749 0 0 1-1.06 0 .749.749 0 0 1 0-1.06l6-6a.749.749 0 0 1 1.06 0 .749.749 0 0 1 0 1.06Z"/></svg>
+        Resize <span class="Counter" id="tabCounter">0</span>
+      </button>
+      <button class="UnderlineNav-item" data-tab="presets">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1 2.75A1.75 1.75 0 0 1 2.75 1h4.586c.464 0 .909.184 1.237.513l6.914 6.914a1.75 1.75 0 0 1 0 2.474l-4.586 4.586a1.75 1.75 0 0 1-2.474 0L1.513 8.573A1.75 1.75 0 0 1 1 7.336Zm1.75-.25a.25.25 0 0 0-.25.25v4.586c0 .066.026.13.073.177l6.914 6.914a.25.25 0 0 0 .353 0l4.586-4.586a.25.25 0 0 0 0-.353L7.512 2.573a.25.25 0 0 0-.176-.073ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
+        Presets
+      </button>
+      <button class="UnderlineNav-item" data-tab="about">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
+        About
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- ─────────────────────────── main ─────────────────────────── -->
+<main class="container page">
+
+  <!-- ============ RESIZE TAB ============ -->
+  <section class="tab-panel is-active" id="panel-resize">
+    <div class="Layout">
+
+      <!-- ------- main column ------- -->
+      <div class="Layout-main">
+
+        <!-- drop zone -->
+        <div class="Dropzone" id="dropzone" tabindex="0" role="button" aria-label="Add images">
+          <svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true"><path d="M8.53 1.22a.75.75 0 0 0-1.06 0L3.72 4.97a.75.75 0 0 0 1.06 1.06l2.47-2.47v6.69a.75.75 0 0 0 1.5 0V3.56l2.47 2.47a.75.75 0 1 0 1.06-1.06Z"/><path d="M1.75 9.5a.75.75 0 0 1 .75.75v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14.5H2.75A1.75 1.75 0 0 1 1 12.75v-2.5a.75.75 0 0 1 .75-.75Z"/></svg>
+          <p class="Dropzone-title">Drop images here, paste from clipboard, or <span class="link">browse files</span></p>
+          <p class="Dropzone-hint">JPEG · PNG · WebP · GIF · BMP · SVG — processed locally, nothing is uploaded</p>
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        </div>
+
+        <!-- file list -->
+        <div class="Box" id="fileBox" hidden>
+          <div class="Box-header">
+            <div class="Box-header-left">
+              <label class="checkbox-wrap">
+                <input type="checkbox" id="selectAll" checked>
+              </label>
+              <span id="fileSummary" class="Box-title">0 images</span>
+            </div>
+            <div class="Box-header-right">
+              <button class="btn btn-sm btn-danger-invisible" id="removeSelected" type="button">Remove selected</button>
+              <button class="btn btn-sm" id="clearAll" type="button">Clear all</button>
+            </div>
+          </div>
+
+          <div class="Progress" id="progressWrap" hidden>
+            <div class="Progress-bar"><span id="progressBar"></span></div>
+            <span class="Progress-text" id="progressText">Working…</span>
+          </div>
+
+          <ul class="FileList" id="fileList"></ul>
+
+          <div class="Box-footer" id="resultFooter" hidden>
+            <span id="resultSummary" class="text-small color-fg-muted"></span>
+            <div class="Box-footer-actions">
+              <button class="btn btn-sm" id="downloadZip" type="button" disabled>
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 1.75v11.5c0 .09.048.173.126.217a.75.75 0 0 1-.752 1.298A1.75 1.75 0 0 1 2 13.25V1.75C2 .784 2.784 0 3.75 0h5.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v8.586A1.75 1.75 0 0 1 12.25 15h-1.5a.75.75 0 0 1 0-1.5h1.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 8 4.25V1.5H3.75a.25.25 0 0 0-.25.25Zm6 .5v2a.25.25 0 0 0 .25.25h2Z"/><path d="M5.5 8.75a.75.75 0 0 1 1.5 0v3.19l.72-.72a.75.75 0 1 1 1.06 1.06l-2 2a.75.75 0 0 1-1.06 0l-2-2a.75.75 0 1 1 1.06-1.06l.72.72Z"/></svg>
+                Download .zip
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="blankslate" id="blankslate">
+          <p class="color-fg-muted">No images added yet. Everything runs offline in this tab.</p>
+        </div>
+      </div>
+
+      <!-- ------- sidebar (settings) ------- -->
+      <aside class="Layout-sidebar">
+        <div class="Box Box--settings">
+          <div class="Box-header"><span class="Box-title">Resize settings</span></div>
+
+          <div class="Box-body">
+            <div class="form-group">
+              <label class="form-label" for="mode">Mode</label>
+              <select id="mode" class="form-control">
+                <option value="contain">Fit within box (keep aspect)</option>
+                <option value="cover">Fill box &amp; crop (keep aspect)</option>
+                <option value="stretch">Exact size (stretch)</option>
+                <option value="scale">Scale by percentage</option>
+                <option value="longest">Longest edge</option>
+              </select>
+            </div>
+
+            <div class="form-row" data-when="contain cover stretch">
+              <div class="form-group">
+                <label class="form-label" for="width">Width (px)</label>
+                <input type="number" id="width" class="form-control" min="1" max="20000" value="1920" placeholder="auto">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="height">Height (px)</label>
+                <input type="number" id="height" class="form-control" min="1" max="20000" value="1080" placeholder="auto">
+              </div>
+            </div>
+
+            <div class="form-group" data-when="scale">
+              <label class="form-label" for="scale">Scale: <output id="scaleOut">50%</output></label>
+              <input type="range" id="scale" class="form-range" min="1" max="400" value="50">
+            </div>
+
+            <div class="form-group" data-when="longest">
+              <label class="form-label" for="longest">Longest edge (px)</label>
+              <input type="number" id="longest" class="form-control" min="1" max="20000" value="1600">
+            </div>
+
+            <div class="form-checkbox" data-when="contain longest">
+              <label><input type="checkbox" id="noUpscale" checked> Never enlarge smaller images</label>
+            </div>
+
+            <hr class="Box-divider">
+
+            <div class="form-group">
+              <label class="form-label" for="format">Output format</label>
+              <select id="format" class="form-control">
+                <option value="keep">Keep original</option>
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="qualityGroup">
+              <label class="form-label" for="quality">Quality: <output id="qualityOut">82%</output></label>
+              <input type="range" id="quality" class="form-range" min="1" max="100" value="82">
+            </div>
+
+            <div class="form-group" id="bgGroup">
+              <label class="form-label" for="bgColor">Background for transparency</label>
+              <div class="input-inline">
+                <input type="color" id="bgColor" value="#ffffff" class="form-color">
+                <span class="text-small color-fg-muted">used when saving to JPEG</span>
+              </div>
+            </div>
+
+            <hr class="Box-divider">
+
+            <div class="form-group">
+              <label class="form-label" for="pattern">Filename pattern</label>
+              <input type="text" id="pattern" class="form-control" value="{name}-{width}x{height}">
+              <p class="note">Tokens: <code>{name}</code> <code>{width}</code> <code>{height}</code> <code>{index}</code> <code>{ext}</code></p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="zipName">Zip filename</label>
+              <input type="text" id="zipName" class="form-control" value="resized-images">
+            </div>
+          </div>
+
+          <div class="Box-footer Box-footer--stacked">
+            <button class="btn btn-primary btn-block" id="processBtn" type="button" disabled>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM6.379 5.227A.25.25 0 0 0 6 5.442v5.117a.25.25 0 0 0 .379.214l4.264-2.559a.25.25 0 0 0 0-.428Z"/></svg>
+              Resize images
+            </button>
+            <button class="btn btn-block" id="resetBtn" type="button">Reset settings</button>
+          </div>
+        </div>
+
+        <div class="Box Box--settings mt-3">
+          <div class="Box-header"><span class="Box-title">Estimated output</span></div>
+          <div class="Box-body">
+            <ul class="stats" id="statsList">
+              <li><span>Images</span><strong id="statCount">0</strong></li>
+              <li><span>Source size</span><strong id="statSource">0 B</strong></li>
+              <li><span>Output size</span><strong id="statOutput">—</strong></li>
+              <li><span>Saved</span><strong id="statSaved">—</strong></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ PRESETS TAB ============ -->
+  <section class="tab-panel" id="panel-presets">
+    <div class="Box">
+      <div class="Box-header"><span class="Box-title">Presets</span></div>
+      <ul class="PresetList" id="presetList"></ul>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT TAB ============ -->
+  <section class="tab-panel" id="panel-about">
+    <div class="Box markdown-body">
+      <div class="Box-header"><span class="Box-title">README.md</span></div>
+      <div class="Box-body">
+        <h2>bulk-image-resize</h2>
+        <p>
+          A single static page that resizes images in bulk. All decoding, scaling, re-encoding
+          and zipping happens in your browser with the Canvas and File APIs — no image ever
+          leaves your device, and the page works offline once loaded.
+        </p>
+        <h3>How it works</h3>
+        <ul>
+          <li>Files are decoded with <code>createImageBitmap()</code>, honouring EXIF orientation.</li>
+          <li>Downscaling is done in halving steps so large reductions stay sharp instead of aliased.</li>
+          <li>Re-encoding uses <code>canvas.convertToBlob()</code> / <code>toBlob()</code>.</li>
+          <li>The archive is a store-only ZIP written byte by byte in JavaScript — already-compressed
+              images gain nothing from deflate, so no compression library is needed.</li>
+        </ul>
+        <h3>Modes</h3>
+        <ul>
+          <li><strong>Fit within box</strong> — largest size that fits inside width × height, aspect preserved.</li>
+          <li><strong>Fill box &amp; crop</strong> — covers width × height exactly, overflow centred and cropped.</li>
+          <li><strong>Exact size</strong> — forces both dimensions, aspect ratio ignored.</li>
+          <li><strong>Scale</strong> — a percentage of each image's own size.</li>
+          <li><strong>Longest edge</strong> — clamps the larger dimension, useful for mixed portrait/landscape sets.</li>
+        </ul>
+        <h3>No dependencies</h3>
+        <p>
+          No build step, no npm install, no CDN. Open <code>index.html</code> from disk or serve the
+          folder from any static host, including GitHub Pages.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer container">
+  <span class="color-fg-muted text-small">Runs entirely client-side · no uploads · no tracking</span>
+</footer>
+
+<div class="Toast" id="toast" hidden></div>
+
+<script src="assets/js/zip.js"></script>
+<script src="assets/js/resizer.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
